@@ -1,0 +1,10 @@
+{
+  "name": "date-calc-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "minify": "terser index.js -o index.min3.js --compress --mangle && html-minifier-terser index.html -o index.min3.html --collapse-whitespace --remove-comments --minify-css true --minify-js true"
+  },
+  "devDependencies": {
+  }
+}

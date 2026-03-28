@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вычисление недель, дней и лет</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+        :root {
+            --page-pad-x: 160px;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif ;
+            background-color: #1b314e57;
+            background-image: linear-gradient(rgba(24, 33, 67, 0.72), rgba(38, 50, 92, 0.72)), url("./Phon-of-website-pexels-abdghat-1631677.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: stretch;
+            width: 100%;
+            height: 100vh;
+            padding: 0 var(--page-pad-x);
+            gap: 14px;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 12px var(--page-pad-x);
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 14px;
+            backdrop-filter: blur(6px);
+            margin-left: calc(var(--page-pad-x) * -1);
+            margin-right: calc(var(--page-pad-x) * -1);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 0.3px;
+        }
+        .brand-badge {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #6aa6ff, #ff8a5b);
+            color: #0b1a2d;
+            font-weight: 800;
+        }
+        .menu {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            font-size: 15px;
+        }
+        .menu-toggle {
+            display: none;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            position: relative;
+            width: 44px;
+            height: 38px;
+            justify-content: center;
+        }
+        .menu-toggle .icon,
+        .menu-toggle .icon::before,
+        .menu-toggle .icon::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 2px;
+            background: white;
+            border-radius: 2px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .menu-toggle .icon {
+            transform: translateY(-1px);
+        }
+        .menu-toggle .icon::before {
+            transform: translateY(-6px);
+        }
+        .menu-toggle .icon::after {
+            transform: translateY(6px);
+        }
+        .menu-toggle.is-open .icon {
+            background: transparent;
+        }
+        .menu-toggle.is-open .icon::before {
+            transform: rotate(45deg);
+        }
+        .menu-toggle.is-open .icon::after {
+            transform: rotate(-45deg);
+        }
+        .menu a {
+            color: white;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 10px;
+            transition: background 0.2s ease;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        .menu a:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+        .intro {
+            background-color: black;
+            padding: 18px 22px;
+            font-size: 24px;
+            line-height: 36px;
+            border-left: 6px solid #6aa6ff;
+            border-radius: 14px;
+            margin-top: 14px;
+        }
+        #results {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .panel {
+            background-color: black;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+            border-radius: 14px;
+        }
+        .panel .title {
+            font-size: 28px;
+            line-height: 40px;
+        }
+        .inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .inputs-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(120px, 1fr));
+            gap: 10px;
+            align-items: end;
+        }
+        .inputs label {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 18px;
+        }
+        .inputs input {
+            padding: 8px 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+        }
+        .inputs button {
+            padding: 12px 16px;
+            font-size: 18px;
+            background: #f2ff00;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .inputs-actions {
+            display: flex;
+            justify-content: flex-start;
+        }
+        .inputs hr {
+            border: none;
+            border-top: 4px solid #6aa6ff;
+        }
+        .hint {
+            font-size: 16px;
+            color: #b2d8ff;
+        }
+        .№1 {
+            background-color: black;
+            font-size: 28px;
+            line-height: 44px;
+            padding: 18px 20px;
+            width: 100%;
+            border-radius: 14px;
+        }
+        .№1 .from-to {
+            color: aqua;
+        }
+        .№1 .days {
+            color: #f2ff00;
+        }
+        .№1 .weeks {
+            color: #1eff00;
+        }
+        .№1 .months {
+            color: #ffa500;
+        }
+        .№1 .years {
+            color: #ff0000;
+        }
+
+        .№2 {
+            background-color: black;
+            font-size: 28px;
+            line-height: 44px;
+            padding: 18px 20px;
+            width: 100%;
+            border-radius: 14px;
+        }
+        .№2 .to100yearsLate {
+            color: aqua;
+        }
+        .№2 .days {
+            color: #f2ff00;
+        }
+        .№2 .weeks {
+            color: #1eff00;
+        }
+        .№2 .months {
+            color: #ffa500;
+        }
+         .№2 .years {
+            color: #ff0000;
+        }
+        .footer {
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 14px;
+            padding: 12px var(--page-pad-x);
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            color: #c9d7ff;
+            margin-left: calc(var(--page-pad-x) * -1);
+            margin-right: calc(var(--page-pad-x) * -1);
+            margin-bottom: 0;
+        }
+        .footer span {
+            white-space: nowrap;
+        }
+        @media (max-width: 900px) {
+            :root {
+                --page-pad-x: 24px;
+            }
+            .wrapper {
+                padding: 0 var(--page-pad-x);
+                gap: 40px;
+            }
+            .intro {
+                font-size: 18px;
+                line-height: 28px;
+            }
+            .topbar {
+                flex-direction: row;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+            .menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                padding-top: 10px;
+            }
+            .menu-toggle {
+                margin-left: auto;
+            }
+            .menu.is-open {
+                display: flex;
+            }
+            .menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .panel .title {
+                font-size: 22px;
+                line-height: 32px;
+            }
+            .№1,
+            .№2 {
+                font-size: 22px;
+                line-height: 34px;
+            }
+            .inputs-row {
+                grid-template-columns: repeat(2, minmax(140px, 1fr));
+            }
+        }
+        @media (max-width: 600px) {
+            :root {
+                --page-pad-x: 18px;
+            }
+            .wrapper {
+                padding: 0 var(--page-pad-x);
+                gap: 26px;
+            }
+            .intro {
+                font-size: 16px;
+                line-height: 24px;
+            }
+            .panel {
+                padding: 16px;
+            }
+            .panel .title {
+                font-size: 20px;
+                line-height: 28px;
+            }
+            .inputs label {
+                font-size: 16px;
+            }
+            .inputs input {
+                font-size: 15px;
+                padding: 7px 9px;
+            }
+            .№1,
+            .№2 {
+                font-size: 20px;
+                line-height: 30px;
+                padding: 16px;
+            }
+            .footer {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-badge">ДС</div>
+                Дата‑Сервіс
+            </div>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+                <span class="icon" aria-hidden="true"></span>
+                <span class="sr-only">Меню</span>
+            </button>
+            <nav class="menu" id="main-menu">
+                <a href="#calculator">Калькулятор</a>
+                <a href="#results">Результати</a>
+                <a href="#contacts">Контакти</a>
+            </nav>
+        </header>
+
+        <div class="intro">
+            Введи дату початку і дату завершення, щоб порахувати скільки минуло і скільки лишилося до 100 років.
+        </div>
+        <div class="panel" id="calculator">
+            <div class="inputs">
+                <div class="inputs-row">
+                    <label for="input-year">
+                        Рік (початок)
+                        <input id="input-year" type="number" min="1900" max="2100" placeholder="2007" />
+                    </label>
+                    <label for="input-month">
+                        Місяць (початок)
+                        <input id="input-month" type="number" min="1" max="12" placeholder="11" />
+                    </label>
+                    <label for="input-day">
+                        День (початок)
+                        <input id="input-day" type="number" min="1" max="31" placeholder="1" />
+                    </label>
+                </div>
+                <hr />
+                <div class="inputs-row">
+                    <label for="end-year">
+                        Рік (кінець)
+                        <input id="end-year" type="number" min="1900" max="2100" placeholder="2026" />
+                    </label>
+                    <label for="end-month">
+                        Місяць (кінець)
+                        <input id="end-month" type="number" min="1" max="12" placeholder="2" />
+                    </label>
+                    <label for="end-day">
+                        День (кінець)
+                        <input id="end-day" type="number" min="1" max="31" placeholder="4" />
+                    </label>
+                </div>
+            </div>
+            <p class="hint" id="message">Можеш ввести кінцеву дату або лишити порожньою — тоді буде сьогоднішня. Результат оновлюється автоматично.</p>
+        </div>
+
+        <div id="results">
+            <h1 class="№1" id="result-passed">
+                <span class="from-to">З ... по ..., пройшло:</span>
+                <span class="days">...</span>,
+                <span class="weeks">...</span>,
+                <span class="months">...</span>,
+                <span class="years">...</span>.
+            </h1>
+
+            <h1 class="№2" id="result-remaining">
+                <span class="to100yearsLate">До 100 років залишилося:</span>
+                <span class="days">...</span>,
+                <span class="weeks">...</span>,
+                <span class="months">...</span>,
+                <span class="years">...</span>.
+            </h1>
+        </div>
+
+        <footer class="footer" id="contacts">
+            <span>Тел: +380 (67) 123‑45‑67</span>
+            <span>Email: hello@datacalc.ua</span>
+            <span>м. Київ, вул. Сервісна, 12</span>
+        </footer>
+    </div>
+    <script src="./index.js"></script>
+</body>
+</html>
