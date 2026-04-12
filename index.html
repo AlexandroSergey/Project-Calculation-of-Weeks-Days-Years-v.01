@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вычисление недель, дней и лет</title>
+    <title>Calculation-of-Weeks-Days-Years</title>
     <style>
         * {
             margin: 0px;
@@ -358,60 +358,59 @@
         <header class="topbar">
             <div class="brand">
                 <div class="brand-badge">ДС</div>
-                Дата‑Сервіс
+                Data Service
             </div>
             <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
                 <span class="icon" aria-hidden="true"></span>
-                <span class="sr-only">Меню</span>
+                <span class="sr-only">Menu</span>
             </button>
             <nav class="menu" id="main-menu">
-                <a href="#calculator">Калькулятор</a>
-                <a href="#results">Результати</a>
-                <a href="#contacts">Контакти</a>
+                <a href="#calculator">Calculator</a>
+                <a href="#results">Results</a>
+                <a href="#contacts">Contacts</a>
             </nav>
         </header>
 
         <div class="intro">
-            Введи дату початку і дату завершення, щоб порахувати скільки минуло і скільки лишилося до 100 років.
+            Enter a start date and an end date to calculate how much time has passed and how much is left until 100 years.
         </div>
         <div class="panel" id="calculator">
             <div class="inputs">
                 <div class="inputs-row">
                     <label for="input-year">
-                        Рік (початок)
-                        <input id="input-year" type="number" min="1900" max="2100" placeholder="2007" />
+                        Year (start)
+                        <input id="input-year" type="number" min="1900" placeholder="1900"/>
                     </label>
                     <label for="input-month">
-                        Місяць (початок)
-                        <input id="input-month" type="number" min="1" max="12" placeholder="11" />
+                        Month (start)
+                        <input id="input-month" type="number" min="1" max="12" placeholder="1"/>
                     </label>
                     <label for="input-day">
-                        День (початок)
-                        <input id="input-day" type="number" min="1" max="31" placeholder="1" />
+                        Day (start)
+                        <input id="input-day" type="number" min="1" max="31" placeholder="1"/>
                     </label>
                 </div>
                 <hr />
                 <div class="inputs-row">
                     <label for="end-year">
-                        Рік (кінець)
+                        Year (end)
                         <input id="end-year" type="number" min="1900" max="2100" placeholder="2026" />
                     </label>
                     <label for="end-month">
-                        Місяць (кінець)
-                        <input id="end-month" type="number" min="1" max="12" placeholder="2" />
+                        Month (end)
+                        <input id="end-month" type="number" min="1" max="12" placeholder="4" />
                     </label>
                     <label for="end-day">
-                        День (кінець)
-                        <input id="end-day" type="number" min="1" max="31" placeholder="4" />
+                        Day (end)
+                        <input id="end-day" type="number" min="1" max="31" placeholder="10" />
                     </label>
                 </div>
             </div>
-            <p class="hint" id="message">Можеш ввести кінцеву дату або лишити порожньою — тоді буде сьогоднішня. Результат оновлюється автоматично.</p>
         </div>
 
         <div id="results">
             <h1 class="№1" id="result-passed">
-                <span class="from-to">З ... по ..., пройшло:</span>
+                <span class="from-to">From ... to ..., it has passed:</span>
                 <span class="days">...</span>,
                 <span class="weeks">...</span>,
                 <span class="months">...</span>,
@@ -419,7 +418,7 @@
             </h1>
 
             <h1 class="№2" id="result-remaining">
-                <span class="to100yearsLate">До 100 років залишилося:</span>
+                <span class="to100yearsLate">Until 100 years are left:</span>
                 <span class="days">...</span>,
                 <span class="weeks">...</span>,
                 <span class="months">...</span>,
@@ -428,9 +427,13 @@
         </div>
 
         <footer class="footer" id="contacts">
-            <span>Тел: +49 1575 70 777 64</span>
-            <span>Email: oleksandrkashchavcev@gmail.com</span>
-            <span>Germany, NRW, Mettingen</span>
+            <a href="+49 1575 70 777 64">
+                <span style="color: white;">☎️: +49 1575 70 777 64</span>
+            </a>
+            <a href="oleksandrkashchavcev@gmail.com">
+                <span style="color: white;">Email: oleksandrkashchavcev@gmail.com</span>
+            </a>
+            <span style="color: white;">Germany, NRW, Mettingen</span>
         </footer>
     </div>
     <script src="./index.js"></script>

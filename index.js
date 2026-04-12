@@ -36,7 +36,7 @@ function setMessage(text) {
 function setPlaceholders() {
     if (passedEl) {
         passedEl.innerHTML = `
-            <span class="from-to">З ... по ..., пройшло:</span>
+            <span class="from-to">From ... to ..., passed:</span>
             <span class="days">...</span>,
             <span class="weeks">...</span>,
             <span class="months">...</span>,
@@ -45,7 +45,7 @@ function setPlaceholders() {
     }
     if (remainingEl) {
         remainingEl.innerHTML = `
-            <span class="to100yearsLate">До 100 років залишилося:</span>
+            <span class="to100yearsLate">Until 100 years:</span>
             <span class="days">...</span>,
             <span class="weeks">...</span>,
             <span class="months">...</span>,
@@ -111,7 +111,7 @@ function getEndDateFromInputs() {
 function calculate() {
     const startDateRaw = getStartDateFromInputs();
     if (!startDateRaw) {
-        setMessage("Введи коректну дату (рік, місяць, день).");
+       setMessage("Enter a valid date (year, month, day).");
         setPlaceholders();
         return;
     }
@@ -119,14 +119,14 @@ function calculate() {
     const startDate = normalizeDate(startDateRaw);
     const endDateRaw = getEndDateFromInputs();
     if (endDateRaw === "invalid") {
-        setMessage("Кінцева дата некоректна. Введи рік, місяць і день.");
+        setMessage("End date is invalid. Enter year, month and day.");
         setPlaceholders();
         return;
     }
     const endDate = normalizeDate(endDateRaw ? endDateRaw : new Date());
 
     if (startDate > endDate) {
-        setMessage("Введена дата пізніше за сьогодні. Перевір значення.");
+        setMessage("The start date is later than today. Check your input.");
         setPlaceholders();
         return;
     }
@@ -178,25 +178,25 @@ function calculate() {
 
     if (passedEl) {
         passedEl.innerHTML = `
-            <span class="from-to">З ${formatDate(startDate)} по ${formatDate(endDate)}, пройшло:</span>
-            <span class="days">${totalDays} дні(-ь, -і, -ів)</span>,
-            <span class="weeks">${weeks} тиждень(-ні, -нів)</span>,
-            <span class="months">${months} місяць(-і, -ів)</span>,
-            <span class="years">${years} років</span>.
-        `;
+            <span class="from-to">From ${formatDate(startDate)} to ${formatDate(endDate)}, passed:</span>
+            <span class="days">${totalDays} day(-days)</span>,
+            <span class="weeks">${weeks} week(-weeks)</span>,
+            <span class="months">${months} month(-months)</span>,
+            <span class="years">${years} year(-years)</span>.
+        `; 
     }
 
     if (remainingEl) {
         remainingEl.innerHTML = `
-            <span class="to100yearsLate">До 100 років залишилося:</span>
-            <span class="days">${remainingDays} дні(-ь, -і, -ів)</span>,
-            <span class="weeks">${remainingWeeks} тиж(-день, -ні, -нів)</span>,
-            <span class="months">${remainingMonths} місяць(-і, -ів)</span>,
-            <span class="years">${remainingYears} років</span>.
+            <span class="to100yearsLate">Time left until 100 years:</span>
+            <span class="days">${remainingDays} day(-days)</span>,
+            <span class="weeks">${remainingWeeks} week(-weeks)</span>,
+            <span class="months">${remainingMonths} month(-months)</span>,
+            <span class="years">${remainingYears} year(-years)</span>.
         `;
     }
 
-    setMessage(`Оновлено на дату: ${formatDate(endDate)}.`);
+    setMessage(`Updated on: ${formatDate(endDate)}.`);
 }
 
 function maybeAutoCalculate() {
@@ -229,13 +229,13 @@ if (endDay) {
 }
 
 if (inputYear && !inputYear.value) {
-    inputYear.value = "2007";
+    inputYear.value = "";
 }
 if (inputMonth && !inputMonth.value) {
-    inputMonth.value = "11";
+    inputMonth.value = "";
 }
 if (inputDay && !inputDay.value) {
-    inputDay.value = "1";
+    inputDay.value = "";
 }
 if (endYear && !endYear.value) {
     endYear.value = "";
